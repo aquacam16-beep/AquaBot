@@ -36,7 +36,7 @@ async def on_ready():
 @bot.tree.command(name="perguntar", description="Faça uma pergunta ao AquaBot")
 @app_commands.describe(pergunta="O que você quer perguntar?")
 async def perguntar(interaction: discord.Interaction, pergunta: str):
-    await interaction.response.send_message
+    await interaction.
 
 
 @bot.tree.command(name="lembrar", description="Peça ao AquaBot para guardar uma informação")
