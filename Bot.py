@@ -106,25 +106,11 @@ async def esquecer(interaction: discord.Interaction):
         ephemeral=True
     )
 
-
 @bot.event
 async def on_message(message):
     if message.author.bot:
         return
 
-    mencionado = bot.user in message.mentions
-
-    respondeu_ao_bot = (
-        message.reference is not None
-        and message.reference.resolved is not None
-        and message.reference.resolved.author.id == bot.user.id
-    )
-
-    if mencionado or respondeu_ao_bot:
-        await message.reply(
-        )
-
     await bot.process_commands(message)
-
-
+    
 bot.run(TOKEN)
