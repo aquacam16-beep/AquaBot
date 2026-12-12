@@ -33,13 +33,22 @@ async def on_ready():
     print(f"AquaBot conectado como {bot.user}")
 
 
-@bot.tree.command(name="perguntar", description="Faça uma pergunta ao AquaBot")
+@bot.tree.command(
+    name="perguntar",
+    description="Faça uma pergunta ao AquaBot"
+)
 @app_commands.describe(pergunta="O que você quer perguntar?")
 async def perguntar(interaction: discord.Interaction, pergunta: str):
-    await interaction.
+    await interaction.response.send_message(
+        "Para conversar comigo usando IA, utilize o comando /ask! 🤖",
+        ephemeral=True
+    )
 
 
-@bot.tree.command(name="lembrar", description="Peça ao AquaBot para guardar uma informação")
+@bot.tree.command(
+    name="lembrar",
+    description="Peça ao AquaBot para guardar uma informação"
+)
 @app_commands.describe(informacao="O que você quer que o AquaBot lembre?")
 async def lembrar(interaction: discord.Interaction, informacao: str):
     memoria = carregar_memoria()
@@ -70,7 +79,10 @@ async def lembrar(interaction: discord.Interaction, informacao: str):
     )
 
 
-@bot.tree.command(name="memorias", description="Veja suas informações guardadas")
+@bot.tree.command(
+    name="memorias",
+    description="Veja suas informações guardadas"
+)
 async def memorias(interaction: discord.Interaction):
     memoria = carregar_memoria()
     usuario = str(interaction.user.id)
@@ -93,7 +105,10 @@ async def memorias(interaction: discord.Interaction):
     )
 
 
-@bot.tree.command(name="esquecer", description="Apague todas as suas memórias")
+@bot.tree.command(
+    name="esquecer",
+    description="Apague todas as suas memórias"
+)
 async def esquecer(interaction: discord.Interaction):
     memoria = carregar_memoria()
     usuario = str(interaction.user.id)
@@ -106,11 +121,8 @@ async def esquecer(interaction: discord.Interaction):
         ephemeral=True
     )
 
-@bot.event
-async def on_message(message):
-    if message.author.bot:
-        return
 
-    await bot.process_commands(message)
-    
+if not TOKEN:
+    raise RuntimeError("A variável DISCORD_TOKEN não foi configurada.")
+
 bot.run(TOKEN)
