@@ -19,7 +19,7 @@ async def on_ready():
 async def perguntar(interaction: discord.Interaction, pergunta: str):
     await interaction.response.send_message(
         f"Você perguntou: **{pergunta}**\n"
-        "Ainda estou aprendendo a responder! 🤖"
+        "sim! 🤖"
     )
 
 bot.run(TOKEN)
