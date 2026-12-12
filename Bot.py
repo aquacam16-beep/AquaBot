@@ -122,8 +122,6 @@ async def on_message(message):
 
     if mencionado or respondeu_ao_bot:
         await message.reply(
-            f"Oi, {message.author.mention}! "
-            "Estou aqui! 🤖 Ainda estou aprendendo a responder."
         )
 
     await bot.process_commands(message)
